@@ -54,6 +54,19 @@ Coordinates are stored in the order `[longitude, latitude]`. I have included a f
 
 The data is for practice and is not an official park inventory. The bounding box is only an approximate geographic check.
 
+
+## Screenshots
+
+These screenshots are from the first browser test. The search and table were working, but some of the summary values had not appeared yet. The HTML and JavaScript have since been updated to fix the summary and coordinate warning styles.
+
+### Park inventory page
+
+![Park inventory page showing the search for Bugle Rock Park](screenshots/park-inventory.webp)
+
+### Park search and coordinate validation
+
+![All seven park records, including the coordinate validation messages](screenshots/park-search-and-validation.webp)
+
 ## What I learned
 
 This assignment helped me practise arrays, objects, functions, `for...of`, `find()`, `filter()`, `reduce()` and `Number.isFinite()`. The web version also shows how JavaScript can display data in HTML and respond to a search button or dropdown.
