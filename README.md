@@ -1,171 +1,59 @@
-# Bengaluru Park Inventory Management
+# Bengaluru Park Inventory
 
-A beginner-level JavaScript console application for managing and inspecting sample public park information across Bengaluru's zones. This assignment demonstrates JavaScript data handling, reusable functions, array operations, and basic GIS coordinate validation.
+This is a small project for my web development assignment. The idea is to display and manage sample park information from different zones of Bengaluru using HTML, CSS and JavaScript.
 
-## Objectives
+## What the project does
 
-- Display park names, IDs, zones, and the total number of parks.
-- Search for a park by its unique ID, including a not-found response.
-- Filter parks by zone, playground availability, and more than 700 daily visitors.
-- Calculate total daily visitors, playground counts, and zone-wise park counts.
-- Validate coordinates in `[longitude, latitude]` format.
-- Identify and report records with reversed, missing, non-numeric, or out-of-bounds coordinates.
+- Displays the park ID, name, zone and daily visitor count.
+- Searches for a park using its ID.
+- Filters parks by zone, playground availability and more than 700 daily visitors.
+- Calculates the total visitors and the number of parks in each zone.
+- Checks for missing, incorrect, reversed and out-of-bounds coordinates.
 
-## Technology
+## Files
 
-- JavaScript (ES6+)
-- Node.js (console execution)
-- No external packages or database required
+| File | Description |
+| --- | --- |
+| [index.html](index.html) | The web page and its basic styling |
+| [script.js](script.js) | JavaScript for the web page, search and filters |
+| [index.js](index.js) | The original console-based JavaScript program |
 
-## Getting started
+## How to run
 
-Clone the repository and check out the assignment branch:
+### Web page
 
-```bash
-git clone --branch bengaluru-park-inventory https://github.com/ankitks-dev/web-development.git
-cd web-development
-```
+Download the files in this branch into the same folder and open `index.html` in a browser. No additional packages are needed.
 
-If you already have the repository locally:
+Try searching for `P002`, or choose a zone from the filter dropdown.
 
-```bash
-git fetch origin
-git switch bengaluru-park-inventory
-git pull
-```
+### Console program
 
-> **Current known issue:** The uploaded [index.js](index.js) contains a standalone `cd` on line 171, immediately before the main program. Remove that line in your local copy before running; otherwise Node.js raises `ReferenceError: cd is not defined`. The `cd` command belongs in the terminal, not JavaScript.
+Node.js is needed for this version. There is currently an extra `cd` line before the main console code in `index.js`; remove that line before running the program.
 
-Run the program:
+Open a terminal in the project folder and run:
 
 ```bash
 node index.js
 ```
 
-To save the console output for submission:
-
-```bash
-node index.js > console-output.txt
-```
-
-## Dataset
-
-The application uses an array of seven park objects. Each object contains the following fields:
-
-| Property | Type | Description |
-| --- | --- | --- |
-| `parkId` | String | Unique park identifier |
-| `name` | String | Park name |
-| `zone` | String | Municipal zone |
-| `coordinates` | Array | Expected order: `[longitude, latitude]` |
-| `dailyVisitors` | Number | Sample daily visitor count |
-| `hasPlayground` | Boolean | Whether the park has playground facilities |
-
-Example:
-
-```js
-{
-  parkId: "P001",
-  name: "Cubbon Park",
-  zone: "Central",
-  coordinates: [77.5929, 12.9763],
-  dailyVisitors: 2500,
-  hasPlayground: true
-}
-```
-
-The dataset is illustrative and is not an official municipal inventory. Four records intentionally contain coordinate errors to demonstrate the validation logic.
-
-## Implementation
-
-| Function | Purpose |
-| --- | --- |
-| `showParks(parkList)` | Displays the ID, name, and zone of each park using `for...of`; handles empty lists. |
-| `findParkById(id)` | Uses `find()` to return a matching record or a not-found message. |
-| `getParksByZone(zoneName)` | Uses `filter()` to select parks by zone. |
-| `getParksWithPlayground()` | Selects records where `hasPlayground` is `true`. |
-| `getParksWithMoreVisitors(limit)` | Selects records strictly above the visitor threshold. |
-| `getTotalVisitors()` | Uses `reduce()` to sum finite visitor counts. |
-| `countParksInEachZone()` | Uses `reduce()` to calculate park counts by zone. |
-| `isInsideIndia(longitude, latitude)` | Checks a point against an approximate geographic rectangle. |
-| `checkCoordinates(coordinates)` | Checks array structure, numeric values, coordinate order, and bounds. |
-| `showIncorrectRecords()` | Prints warnings containing the ID and name of each problematic record. |
-
-Filtering does not modify the original dataset. Incorrect coordinate records remain in the inventory, so statistics include all seven parks.
-
-## GIS coordinate validation
-
-The expected format is `[longitude, latitude]`. The program uses the following approximate India bounding rectangle:
-
-| Axis | Minimum | Maximum |
-| --- | ---: | ---: |
-| Longitude (°E) | 68 | 97.5 |
-| Latitude (°N) | 6.5 | 37.5 |
-
-Validation checks that the coordinates are a two-element array and that both elements are finite numbers using `Number.isFinite()`. If the coordinates fail the normal bounds check but pass when swapped, the record is reported as reversed. Other pairs failing the bounds check are reported as outside India.
-
-| Park ID | Park name | Test case |
-| --- | --- | --- |
-| P003 | Bugle Rock Park | Reversed coordinates |
-| P005 | JP Park | Missing latitude |
-| P006 | Freedom Park | Longitude stored as text |
-| P007 | Test Park | Coordinates outside India |
-
-The validation flags errors but does not automatically correct or delete records. The rectangle is a coarse geographic screening method; it does not prove that a point lies within India's actual national boundary or Bengaluru's municipal boundary.
-
 ## Sample results
 
-The following results were verified by executing a temporary copy of the uploaded program with the standalone `cd` line removed.
+The sample data contains 7 parks.
 
-| Metric | Result |
+| Information | Result |
 | --- | ---: |
 | Total parks | 7 |
 | Total daily visitors | 8,300 |
-| Parks in South zone | 2 |
 | Parks with playgrounds | 4 |
-| Parks with more than 700 visitors | 3 |
-| Valid coordinate records | 3 |
-| Incorrect coordinate records | 4 |
+| Parks with more than 700 daily visitors | 3 |
+| Parks with incorrect coordinates | 4 |
 
-### Zone-wise distribution
+## Coordinate validation
 
-| Zone | Number of parks |
-| --- | ---: |
-| Central | 2 |
-| South | 2 |
-| East | 1 |
-| West | 1 |
-| North | 1 |
+Coordinates are stored in the order `[longitude, latitude]`. I have included a few incorrect records in the sample data to test the validation. The program checks whether the coordinates are numbers, whether both values are present, and whether they fall within an approximate bounding box of India. It also checks if the coordinates have been entered in reverse order.
 
-### Example console output
+The data is for practice and is not an official park inventory. The bounding box is only an approximate geographic check.
 
-```text
-===== STATISTICS =====
-Total daily visitors: 8300
-Parks with playground: 4
-Parks in each zone:
-{ Central: 2, South: 2, East: 1, West: 1, North: 1 }
+## What I learned
 
-===== INCORRECT RECORDS =====
-WARNING: P003 - Bugle Rock Park -> Reversed (should be [longitude, latitude])
-WARNING: P005 - JP Park -> Missing coordinates
-WARNING: P006 - Freedom Park -> Invalid value (not a number)
-WARNING: P007 - Test Park -> Outside India
-Total incorrect records: 4
-```
-
-## Learning outcomes
-
-- Working with arrays and objects to represent structured data.
-- Using `for...of`, `find()`, `filter()`, and `reduce()`.
-- Writing reusable functions with meaningful parameters.
-- Handling missing and incorrect data without mutating the original array.
-- Applying longitude and latitude concepts to basic GIS validation.
-
-## Assignment files
-
-- [index.js](index.js) — JavaScript source and console demonstrations.
-- [README.md](README.md) — project documentation and implementation notes.
-- `NOTES.md` and `console-output.txt` — separate submission deliverables to be added if required by the assignment; they are not currently in this branch.
-
-**Assignment branch:** `bengaluru-park-inventory`
+This assignment helped me practise arrays, objects, functions, `for...of`, `find()`, `filter()`, `reduce()` and `Number.isFinite()`. The web version also shows how JavaScript can display data in HTML and respond to a search button or dropdown.
