@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bengaluru Park Inventory</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 20px auto; padding: 0 12px; }
+    h1 { color: darkgreen; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #999; padding: 6px; text-align: left; }
+    th { background-color: #d9ead3; }
+    .bad { background-color: #f4cccc; }
+    .status-ok { color: darkgreen; }
+    .status-bad, .not-found { color: darkred; }
+    #searchResult { border: 1px solid #999; padding: 8px; margin-top: 8px; }
+    .warning { color: darkred; }
+    .tablebox { overflow-x: auto; }
+  </style>
+</head>
+<body>
+
+  <h1>Bengaluru Park Inventory</h1>
+
+  <p>Total parks: <b id="totalParks"></b></p>
+  <p>Total daily visitors: <b id="totalVisitors"></b></p>
+  <p>Parks with playground: <b id="playgroundCount"></b></p>
+  <p>Incorrect records: <b id="incorrectCount"></b></p>
+
+  <h2>Search by Park ID</h2>
+  <label for="searchInput">Park ID: </label>
+  <input type="text" id="searchInput" placeholder="Example: P002">
+  <button id="searchButton">Search</button>
+  <div id="searchResult">Type an ID and click Search.</div>
+
+  <h2>All Parks</h2>
+  <label for="filterSelect">Show: </label>
+  <select id="filterSelect">
+    <option value="all">All parks</option>
+    <option value="Central">Zone: Central</option>
+    <option value="South">Zone: South</option>
+    <option value="East">Zone: East</option>
+    <option value="West">Zone: West</option>
+    <option value="North">Zone: North</option>
+    <option value="playground">Has playground</option>
+    <option value="busy">More than 700 visitors</option>
+  </select>
+  <p id="countText"></p>
+
+  <div class="tablebox">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Name</th>
+          <th scope="col">Zone</th>
+          <th scope="col">Visitors</th>
+          <th scope="col">Playground</th>
+          <th scope="col">Coordinate status</th>
+        </tr>
+      </thead>
+      <tbody id="parkTable"></tbody>
+    </table>
+  </div>
+
+  <h2>Parks in each zone</h2>
+  <ul id="zoneCounts"></ul>
+
+  <h2>Incorrect records</h2>
+  <ul id="warnings" class="warning"></ul>
+
+  <script src="script.js"></script>
+</body>
+</html>
